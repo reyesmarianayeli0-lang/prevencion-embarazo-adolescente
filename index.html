@@ -53,316 +53,349 @@
             color: var(--texto);            /* Color de texto general */
             line-height: 1.7;               /* Espaciado entre líneas */
         }
+<style>
+    :root {
+        --verde-oscuro: #006633;
+        --verde-medio: #2E8B57;
+        --verde-claro: #90EE90;
+        --verde-palido: #E8F5E9;
+        --blanco: #FFFFFF;
+        --texto: #333333;
+        --sombra: rgba(0,102,51,0.15);
+    }
 
-        /* ======================================================
-           ENCABEZADO: Logo + Título del proyecto
-           ====================================================== */
-        .cabecera {
-            background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
-            /* Degradado de verde oscuro a verde medio */
-            color: var(--blanco);
-            padding: 2rem 1.5rem;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.18); /* Sombra debajo del encabezado */
-        }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+    }
 
-        .contenedor-cabecera {
-            max-width: 1200px;   /* Ancho máximo */
-            margin: 0 auto;      /* Centra el contenido */
-            display: flex;       /* Coloca elementos uno al lado del otro */
-            align-items: center; /* Alinea verticalmente al centro */
-            justify-content: center;
-            gap: 1.5rem;         /* Espacio entre logo y texto */
-            flex-wrap: wrap;     /* Si no caben, pasan a la línea siguiente */
-            text-align: center;
-        }
+    /* ======================================================
+       ENCABEZADO: Imagen del plantel + Logo cuadrada + Título
+       ====================================================== */
+    .cabecera {
+        position: relative;
+        /* Imagen del plantel de fondo en TODO el ancho */
+        background: url('WhatsApp Image 2026-10-28 at 6.51.56 PM.jpg') no-repeat center center/cover;
+        /* Si quieres usar otra imagen, cambia el nombre: url('tu-imagen.webp') */
+        color: var(--blanco);
+        padding: 4rem 1.5rem;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    }
 
-        .logo-cecytem {
-            width: 120px;
-            height: 120px;
-            background-color: rgba(255,255,255,0.25); /* Fondo semitransparente */
-            border-radius: 50%;                       /* Forma circular */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.5rem;
-            border: 3px solid rgba(255,255,255,0.4);
-        }
+    /* Capa semitransparente para que el texto se lea bien */
+    .cabecera::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(0,102,51,0.85), rgba(46,139,87,0.75));
+        z-index: 1;
+    }
 
-        .logo-cecytem img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; /* Ajusta la imagen sin recortarla ni deformarla */
-            border-radius: 50%;
-        }
+    .contenedor-cabecera {
+        position: relative;
+        z-index: 2; /* Por encima de la capa oscura */
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        text-align: center;
+    }
 
-        .texto-cabecera h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.3rem;
-        }
+    /* Imagen cuadrada del CECYTEM (ya NO redonda) */
+    .imagen-cuadrada {
+        width: 120px;
+        height: 120px;
+        background-color: rgba(255,255,255,0.25);
+        /* SIN border-radius: ES CUADRADA */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+        border: 3px solid rgba(255,255,255,0.4);
+    }
 
-        .subtitulo {
-            font-size: 1.1rem;
-            opacity: 0.92; /* Ligera transparencia */
-        }
+    .imagen-cuadrada img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 0; /* Esquinas rectas */
+    }
 
-        /* ======================================================
-           MENÚ DE NAVEGACIÓN: Enlaces a cada sección
-           ====================================================== */
-        .menu-principal {
-            background-color: var(--verde-oscuro);
-            position: sticky; /* El menú se queda fijo arriba al deslizar */
-            top: 0;
-            z-index: 100;     /* Mantiene el menú por encima de todo lo demás */
-            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-        }
+    .texto-cabecera h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.3rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
 
-        .menu-principal ul {
-            list-style: none;  /* Quita los puntos de lista */
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+    .subtitulo {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
 
-        .menu-principal li a {
-            display: block;
-            padding: 1rem 1.1rem;
-            color: var(--blanco);
-            text-decoration: none; /* Quita el subrayado */
-            font-weight: 500;
-            transition: all 0.3s ease; /* Animación suave al pasar el ratón */
-            border-bottom: 3px solid transparent;
-            font-size: 0.95rem;
-        }
+    /* ======================================================
+       MENÚ DE NAVEGACIÓN
+       ====================================================== */
+    .menu-principal {
+        background-color: var(--verde-oscuro);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
 
-        .menu-principal li a:hover {
-            /* Estilo al pasar el ratón por encima */
-            background-color: var(--verde-medio);
-            border-bottom: 3px solid var(--blanco);
-        }
+    .menu-principal ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
 
-        /* ======================================================
-           SISTEMA DE PÁGINAS: Una sección visible a la vez
-           ====================================================== */
-        .pagina {
-            display: none; /* Por defecto, TODAS las páginas están ocultas */
-            padding: 2rem 1.5rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            min-height: 75vh; /* Altura mínima = 75% de la pantalla */
-        }
+    .menu-principal li a {
+        display: block;
+        padding: 1rem 1.1rem;
+        color: var(--blanco);
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+        font-size: 0.95rem;
+    }
 
-        .pagina.activa {
-            display: block; /* Solo la página con esta clase se muestra */
-            animation: aparecer 0.4s ease; /* Efecto de aparición suave */
-        }
+    .menu-principal li a:hover {
+        background-color: var(--verde-medio);
+        border-bottom: 3px solid var(--blanco);
+    }
 
-        @keyframes aparecer {
-            from { opacity: 0; transform: translateY(12px); } /* Empieza transparente y abajo */
-            to { opacity: 1; transform: translateY(0); }     /* Termina visible y en su lugar */
-        }
+    /* ======================================================
+       SISTEMA DE PÁGINAS
+       ====================================================== */
+    .pagina {
+        display: none;
+        padding: 2rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        min-height: 75vh;
+    }
 
-        /* Estilos de títulos y tarjetas */
-        h2 {
-            color: var(--verde-oscuro);
-            margin-bottom: 1.5rem;
-            border-bottom: 3px solid var(--verde-claro);
-            padding-bottom: 0.6rem;
-            font-size: 1.6rem;
-        }
+    .pagina.activa {
+        display: block;
+        animation: aparecer 0.4s ease;
+    }
 
-        h3 {
-            color: var(--verde-medio);
-            margin: 1.2rem 0 0.7rem;
-            font-size: 1.25rem;
-        }
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 
-        h4 {
-            color: var(--verde-oscuro);
-            margin: 1rem 0 0.5rem;
-            font-size: 1.1rem;
-        }
+    h2 {
+        color: var(--verde-oscuro);
+        margin-bottom: 1.5rem;
+        border-bottom: 3px solid var(--verde-claro);
+        padding-bottom: 0.6rem;
+        font-size: 1.6rem;
+    }
 
-        .tarjeta {
-            background: var(--blanco);
-            border-radius: 14px;        /* Bordes redondeados */
-            padding: 1.6rem;
-            margin-bottom: 1.4rem;
-            box-shadow: 0 3px 10px var(--sombra);
-            border-left: 5px solid var(--verde-medio); /* Borde lateral decorativo */
-        }
+    h3 {
+        color: var(--verde-medio);
+        margin: 1.2rem 0 0.7rem;
+        font-size: 1.25rem;
+    }
 
-        .destacado {
-            background-color: var(--verde-palido);
-            padding: 1rem;
-            border-radius: 10px;
-            margin: 1rem 0;
-            border-left: 4px solid var(--verde-oscuro);
-            font-weight: 500;
-        }
+    h4 {
+        color: var(--verde-oscuro);
+        margin: 1rem 0 0.5rem;
+        font-size: 1.1rem;
+    }
 
-        ul, ol {
-            margin-left: 1.6rem;
-            margin-top: 0.6rem;
-            margin-bottom: 0.8rem;
-        }
+    .tarjeta {
+        background: var(--blanco);
+        border-radius: 14px;
+        padding: 1.6rem;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 3px 10px var(--sombra);
+        border-left: 5px solid var(--verde-medio);
+    }
 
-        li {
-            margin-bottom: 0.5rem;
-        }
+    .destacado {
+        background-color: var(--verde-palido);
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+        border-left: 4px solid var(--verde-oscuro);
+        font-weight: 500;
+    }
 
-        /* ======================================================
-           GALERÍA DE DESARROLLADORES: Fotos con imágenes
-           ====================================================== */
-        .contenedor-galeria {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            /* Crea columnas automáticas, mínimo 260px cada una */
-            gap: 1.2rem;
-            margin-top: 1.2rem;
-        }
+    ul, ol {
+        margin-left: 1.6rem;
+        margin-top: 0.6rem;
+        margin-bottom: 0.8rem;
+    }
 
-        .foto-desarrollador {
-            background-color: var(--verde-claro);
-            border-radius: 12px;
-            height: 200px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            color: var(--verde-oscuro);
-            font-weight: bold;
-            text-align: center;
-            padding: 0.5rem;
-            border: 2px dashed var(--verde-oscuro);
-            transition: transform 0.3s ease;
-            position: relative; /* Para posicionar la imagen dentro */
-            overflow: hidden;   /* Oculta lo que se salga de los bordes */
-        }
+    li {
+        margin-bottom: 0.5rem;
+    }
 
-        .foto-desarrollador img {
-            position: absolute; /* Ocupa todo el contenedor */
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* Recorta y ajusta sin deformar */
-            z-index: 1;       /* Imagen detrás del texto */
-        }
+    /* ======================================================
+       GALERÍA DE DESARROLLADORES
+       ====================================================== */
+    .contenedor-galeria {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.2rem;
+        margin-top: 1.2rem;
+    }
 
-        .foto-desarrollador span {
-            position: relative;
-            z-index: 2;       /* Texto por encima de la imagen */
-            background: rgba(255, 255, 255, 0.75);
-            padding: 6px 12px;
-            border-radius: 8px;
-        }
+    .foto-desarrollador {
+        background-color: var(--verde-claro);
+        border-radius: 12px;
+        height: 200px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        color: var(--verde-oscuro);
+        font-weight: bold;
+        text-align: center;
+        padding: 0.5rem;
+        border: 2px dashed var(--verde-oscuro);
+        transition: transform 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
 
-        /* ======================================================
-           CHATBOT: Caja de preguntas y respuestas
-           ====================================================== */
-        .caja-chat {
-            background: var(--blanco);
-            border-radius: 16px;
-            box-shadow: 0 6px 18px rgba(0,102,51,0.2);
-            overflow: hidden;
-            max-width: 720px;
-            margin: 0 auto;
-        }
+    .foto-desarrollador img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+    }
 
-        .cabecera-chat {
-            background: var(--verde-oscuro);
-            color: white;
-            padding: 1.1rem;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
+    .foto-desarrollador span {
+        position: relative;
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.75);
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
 
-        .cuerpo-chat {
-            height: 480px;
-            overflow-y: auto; /* Barra de desplazamiento si hay mucho texto */
-            padding: 1.3rem;
-            background-color: #F8FBF8;
-        }
+    /* ======================================================
+       CHATBOT
+       ====================================================== */
+    .caja-chat {
+        background: var(--blanco);
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0,102,51,0.2);
+        overflow: hidden;
+        max-width: 720px;
+        margin: 0 auto;
+    }
 
-        .mensaje {
-            margin-bottom: 1.1rem;
-            padding: 0.9rem 1.3rem;
-            border-radius: 20px;
-            max-width: 85%;
-            line-height: 1.6;
-        }
+    .cabecera-chat {
+        background: var(--verde-oscuro);
+        color: white;
+        padding: 1.1rem;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
 
-        .mensaje-usuario {
-            background-color: var(--verde-medio);
-            color: white;
-            margin-left: auto; /* Alinea a la derecha */
-        }
+    .cuerpo-chat {
+        height: 480px;
+        overflow-y: auto;
+        padding: 1.3rem;
+        background-color: #F8FBF8;
+    }
 
-        .mensaje-bot {
-            background-color: var(--verde-claro);
-            color: var(--texto);
-            margin-right: auto; /* Alinea a la izquierda */
-        }
+    .mensaje {
+        margin-bottom: 1.1rem;
+        padding: 0.9rem 1.3rem;
+        border-radius: 20px;
+        max-width: 85%;
+        line-height: 1.6;
+    }
 
-        .preguntas-rapidas {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem;
-            padding: 1.1rem;
-            background: #E8F5E9;
-            border-top: 1px solid var(--verde-claro);
-        }
+    .mensaje-usuario {
+        background-color: var(--verde-medio);
+        color: white;
+        margin-left: auto;
+    }
 
-        .boton-pregunta {
-            background: var(--blanco);
-            border: 2px solid var(--verde-medio);
-            color: var(--verde-oscuro);
-            padding: 0.65rem 1.1rem;
-            border-radius: 22px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-        }
+    .mensaje-bot {
+        background-color: var(--verde-claro);
+        color: var(--texto);
+        margin-right: auto;
+    }
 
-        .boton-pregunta:hover {
-            background: var(--verde-medio);
-            color: white;
-        }
+    .preguntas-rapidas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        padding: 1.1rem;
+        background: #E8F5E9;
+        border-top: 1px solid var(--verde-claro);
+    }
 
-        /* ======================================================
-           PIE DE PÁGINA
-           ====================================================== */
-        .pie {
-            background: var(--verde-oscuro);
-            color: white;
-            text-align: center;
-            padding: 1.6rem;
-            margin-top: 2rem;
-        }
-    </style>
+    .boton-pregunta {
+        background: var(--blanco);
+        border: 2px solid var(--verde-medio);
+        color: var(--verde-oscuro);
+        padding: 0.65rem 1.1rem;
+        border-radius: 22px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .boton-pregunta:hover {
+        background: var(--verde-medio);
+        color: white;
+    }
+
+    /* ======================================================
+       PIE DE PÁGINA
+       ====================================================== */
+    .pie {
+        background: var(--verde-oscuro);
+        color: white;
+        text-align: center;
+        padding: 1.6rem;
+        margin-top: 2rem;
+    }
+</style>
 </head>
 
 <body>
     <!-- ==============================================================
-        ENCABEZADO: Logo + Título
-        ============================================================== -->
+         ENCABEZADO: Imagen del plantel + Imagen cuadrada + Título
+    ============================================================== -->
     <header class="cabecera">
         <div class="contenedor-cabecera">
-            <!-- Logo circular del CECYTEM -->
-            <div class="logo-cecytem">
-                <img src="descarga.webp" alt="Logo CECYTEM">
+            <!-- Imagen cuadrada del CECYTEM -->
+            <div class="imagen-cuadrada">
+                <img src="WhatsApp Image 2026-10-28 at 6.51.56 PM.jpg" alt="Imagen CECYTEM">
             </div>
             <!-- Título principal -->
             <div class="texto-cabecera">
+                <h1>EDUSEX</h1>
                 <h1>Prevención del Embarazo Adolescente</h1>
                 <p class="subtitulo">Grupo 503 💚 | CECYTEM</p>
             </div>
         </div>
     </header>
-
     <!-- ==============================================================
         MENÚ DE NAVEGACIÓN: Enlaces que cambian de página
         ============================================================== -->
@@ -403,7 +436,14 @@
 
     <!-- Tarjeta: Identificación del proyecto -->
     <div class="tarjeta">
-        <p><strong>CECYTEM — Grupo 503</strong></p>
+        <p><strong>CECYTEM — Grupo 503
+            INTEGRANTES:
+            Maria Nayeli Reyes Mercado,
+            Luz Annali Reyes Brigido,
+            Julio Cesar Reyes Salgado,
+            Joselin Rebollo Garduño,
+            Daniela Rebollo Mirasol,
+        </strong></p>
         <p>Este proyecto está dedicado a la <strong>prevención del embarazo en la adolescencia</strong>, con información clara, veraz y diseñada para ti. Aquí encontrarás todo lo que necesitas saber para cuidar tu salud, tomar decisiones informadas y construir el futuro que deseas.</p>
     </div>
 
