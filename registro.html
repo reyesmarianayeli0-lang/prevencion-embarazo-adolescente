@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse — EDUSEX</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --verde-oscuro: #006633;
+            --verde-medio: #00994C;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: var(--blanco);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            max-width: 420px;
+            width: 100%;
+            padding: 35px 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--verde-oscuro);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .grupo-form {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--verde-medio);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--verde-oscuro);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--verde-medio);
+        }
+
+        .enlace {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.95rem;
+        }
+
+        .enlace a {
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .mensaje {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+        }
+
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        .exito {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>📝 Crear Cuenta</h2>
+
+        <form id="formRegistro">
+            <div class="grupo-form">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" required placeholder="Tu nombre completo">
+            </div>
+
+            <div class="grupo-form">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" required placeholder="tu@correo.com">
+            </div>
+
+            <div class="grupo-form">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" required placeholder="Crea una contraseña">
+            </div>
+
+            <div class="grupo-form">
+                <label for="rol">Tipo de Cuenta</label>
+                <select id="rol">
+                    <option value="estudiante">Estudiante</option>
+                    <option value="docente">Docente</option>
+                </select>
+            </div>
+
+            <button type="submit">Registrarme</button>
+        </form>
+
+        <div id="mensaje" class="mensaje"></div>
+
+        <div class="enlace">
+            ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+        </div>
+    </div>
+
+    <script>
+        // 🔧 DATOS DE SUPABASE
+        const SUPABASE_URL = "https://ipvdprriubzchvytsqci.supabase.co/";
+        const SUPABASE_KEY = "sb_publishable_NuU62lIPYlbxeCFcO6rwCg_AnWlhgnT";
+
+        // ✅ SOLO UNA VEZ - SIN DUPLICAR
+        const { createClient } = supabase;
+        const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const formRegistro = document.getElementById("formRegistro");
+        const nombreInput = document.getElementById("nombre");
+        const correoInput = document.getElementById("correo");
+        const contrasenaInput = document.getElementById("contrasena");
+        const rolSelect = document.getElementById("rol");
+        const mensajeDiv = document.getElementById("mensaje");
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeDiv.textContent = texto;
+            mensajeDiv.className = `mensaje ${tipo}`;
+        }
+
+        formRegistro.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            mostrarMensaje("");
+
+            const nombre = nombreInput.value.trim();
+            const correo = correoInput.value.trim();
+            const contrasena = contrasenaInput.value;
+            const rol = rolSelect.value;
+
+            console.log("🔍 Valor de rol que se envía:", rol);  // ← agrega esta línea
+
+
+            if (!nombre || !correo || !contrasena) {
+                mostrarMensaje("⚠️ Completa todos los campos", "error");
+                return;
+            }
+
+            if (contrasena.length < 6) {
+                mostrarMensaje("⚠️ La contraseña debe tener al menos 6 caracteres", "error");
+                return;
+            }
+
+            try {
+                // Verificar si el correo ya existe
+                const { data: existeCorreo } = await supabaseClient
+                    .from("usuarios")
+                    .select("id")
+                    .eq("correo", correo)
+                    .maybeSingle();
+
+                if (existeCorreo) {
+                    mostrarMensaje("❌ Este correo ya está registrado", "error");
+                    return;
+                }
+
+                // Insertar nuevo usuario
+                const { data, error } = await supabaseClient
+                    .from('usuarios')
+                    .insert([
+                        { nombre: nombre, correo: correo, contrasena: contrasena, rol: rol }
+                    ])
+                    .select()
+                    .single();
+
+                if (error) throw error;
+
+                mostrarMensaje("✅ ¡Cuenta creada con éxito! Redirigiendo...", "exito");
+
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1500);
+
+            } catch (err) {
+                console.error(err);
+                mostrarMensaje("❌ Error al registrar. Inténtalo de nuevo.", "error");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -11,6 +11,8 @@
 <!-- "lang='es'" = El contenido está en español -->
 
 <head>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <!-- ==========================================================
         SECCIÓN DE CONFIGURACIÓN Y ESTILOS
         Aquí se define cómo se VE la página, no su contenido visible
@@ -53,7 +55,7 @@
             color: var(--texto);            /* Color de texto general */
             line-height: 1.7;               /* Espaciado entre líneas */
         }
-<style>
+   
     :root {
         --verde-oscuro: #006633;
         --verde-medio: #2E8B57;
@@ -1138,5 +1140,51 @@
         cuerpoChat.scrollTop = cuerpoChat.scrollHeight;
     }
 </script>
+
+<script src="app.js"></script>
+
+<!-- Barra de Sesión y Botón Cerrar Sesión -->
+<div id="barra-sesion" style="position: fixed; top: 10px; right: 20px; z-index: 999;">
+    <span id="nombre-usuario" style="color: #006633; font-weight: 600; margin-right: 10px;"></span>
+    <button id="btn-cerrar-sesion" style="
+        background: #006633;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        display: none;
+    ">🚪 Cerrar Sesión</button>
+</div>
+
+<script>
+    // Verificar si el usuario ha iniciado sesión
+    const usuarioGuardado = localStorage.getItem('usuario');
+    const btnCerrar = document.getElementById('btn-cerrar-sesion');
+    const nombreUsuario = document.getElementById('nombre-usuario');
+if (!usuarioGuardado) {
+    // Si NO hay sesión, ir a bienvenida
+    window.location.href = 'bienvenida.html';
+} else {
+    // Si SÍ hay sesión, mostrar nombre y botón
+    const datos = JSON.parse(usuarioGuardado);
+    nombreUsuario.textContent = "👤 " + datos.nombre + " (" + datos.rol + ")";
+    btnCerrar.style.display = 'inline-block';
+}
+
+
+    // Función para cerrar sesión
+    btnCerrar.addEventListener('click', function() {
+        localStorage.removeItem('usuario');
+        window.location.href = 'bienvenida.html';
+    });
+</script>
+</script>
+
+
+
+
+
 </body>
 </html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión — EDUSEX</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --verde-oscuro: #006633;
+            --verde-medio: #00994C;
+            --blanco: #FFFFFF;
+            --gris: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-medio) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .contenedor {
+            background: var(--blanco);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            max-width: 420px;
+            width: 100%;
+            padding: 35px 30px;
+        }
+
+        .volver {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .volver a {
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--verde-oscuro);
+            margin-bottom: 30px;
+            font-size: 1.6rem;
+        }
+
+        .grupo-form {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--verde-medio);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: var(--verde-oscuro);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--verde-medio);
+        }
+
+        .enlace {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        .enlace a {
+            color: var(--verde-oscuro);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .mensaje {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+        }
+
+        .error {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+
+        .exito {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="volver">
+            <a href="bienvenida.html">← Volver al inicio</a>
+        </div>
+
+        <h2>🔐 Iniciar Sesión</h2>
+
+        <form id="formLogin">
+            <div class="grupo-form">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" required placeholder="tu@correo.com">
+            </div>
+
+            <div class="grupo-form">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" required placeholder="Tu contraseña">
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div id="mensaje" class="mensaje"></div>
+
+        <div class="enlace">
+            ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+        </div>
+    </div>
+
+    <script>
+        // 🔧 DATOS DE SUPABASE
+        const SUPABASE_URL = "https://ipvdprriubzchvytsqci.supabase.co/";
+        const SUPABASE_KEY = "sb_publishable_NuU62lIPYlbxeCFcO6rwCg_AnWlhgnT";
+
+        // ✅ SOLO UNA VEZ - NO DUPLICAR
+        const { createClient } = supabase;
+        const supabaseClient = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const formLogin = document.getElementById("formLogin");
+        const correoInput = document.getElementById("correo");
+        const contrasenaInput = document.getElementById("contrasena");
+        const mensajeDiv = document.getElementById("mensaje");
+
+        function mostrarMensaje(texto, tipo) {
+            mensajeDiv.textContent = texto;
+            mensajeDiv.className = `mensaje ${tipo}`;
+        }
+
+        formLogin.addEventListener("submit", async function(e) {
+            e.preventDefault();
+            mostrarMensaje("");
+
+            const correo = correoInput.value.trim();
+            const contrasena = contrasenaInput.value;
+
+            if (!correo || !contrasena) {
+                mostrarMensaje("⚠️ Completa todos los campos", "error");
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from("usuarios")
+                    .select("*")
+                    .eq("correo", correo)
+                    .eq("contrasena", contrasena)
+                    .single();
+
+                if (error || !data) {
+                    mostrarMensaje("❌ Correo o contraseña incorrectos", "error");
+                    return;
+                }
+
+                // ✅ Guardar sesión del usuario
+                localStorage.setItem('usuario', JSON.stringify({
+                    nombre: data.nombre,
+                    correo: data.correo,
+                    rol: data.rol || 'usuario'
+                }));
+
+                mostrarMensaje(`✅ ¡Bienvenido, ${data.nombre}!`, "exito");
+
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 800);
+
+            } catch (err) {
+                console.error(err);
+                mostrarMensaje("❌ Error al iniciar sesión. Verifica tus datos.", "error");
+            }
+        });
+    </script>
+</body>
+</html>
