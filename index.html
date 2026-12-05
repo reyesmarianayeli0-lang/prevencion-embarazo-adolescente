@@ -74,56 +74,6 @@
         font-family: 'Segoe UI', Roboto, sans-serif;
     }
     
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  /* El menú se ajuste solo */
-  .menu-principal ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    list-style: none;
-    gap: 5px;
-  }
-
-  .menu-principal a {
-    display: block;
-    padding: 12px 15px;
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-  }
-
-  /* Que las imágenes NUNCA sean más anchas que la pantalla */
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  /* Que el contenido tenga márgenes que se ajusten */
-  main, .contenido, section {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 15px;
-  }
-
-  /* Para pantallas pequeñas (celulares) */
-  @media (max-width: 600px) {
-    .menu-principal a {
-      font-size: 15px;
-      padding: 10px 12px;
-    }
-
-    h2 {
-      font-size: 22px !important;
-    }
-  }
-
-
 
     /* ======================================================
        ENCABEZADO: Imagen del plantel + Logo cuadrada + Título
@@ -171,53 +121,98 @@
     position: relative;
     width: 100%;
 }
+.contenedor-cabecera {
+  position: relative; /* Para que todo quede dentro de este bloque */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 140px; /* Espacio a la izquierda para la imagen en escritorio */
+  padding: 15px 15px 15px 140px;
+  min-height: 120px;
+  box-sizing: border-box;
+}
 
-/* Imagen cuadrada del CECYTEM: pegada a la izquierda sin mover el texto */
+    /* ===== CONTENEDOR PRINCIPAL DE LA CABECERA ===== */
+.contenedor-cabecera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 15px 15px 140px;
+  min-height: 120px;
+  box-sizing: border-box;
+}
+
+
+     /* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Cambiado: alinea todo hacia la izquierda */
+  gap: 15px; /* Espacio entre imagen y texto */
+  padding: 15px;
+  min-height: 120px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ===== IMAGEN DEL CECYTEM ===== */
 .imagen-cuadrada {
-    width: 120px;
-    height: 120px;
-    background-color: rgba(255,255,255,0.25);
-    border: 3px solid rgba(255,255,255,0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 1.5rem;
-
-    /* Alinea la imagen a la izquierda dentro del contenedor */
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+  width: 120px;
+  height: 120px;
+  background-color: rgba(255,255,255,0.25);
+  border: 3px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* ❗ MUY IMPORTANTE: evita que la imagen se encoja */
 }
 
-/* Título del encabezado: se mantiene centrado */
-.titulo-encabezado {
-    text-align: center;
-    width: 100%;
+.imagen-cuadrada img {
+  width: 210%;
+  height: 210%;
+  object-fit: contain;
+  border-radius: 0;
 }
 
+/* ===== TEXTO ===== */
+.texto-cabecera {
+  flex: 1; /* El texto ocupa TODO el espacio restante a la derecha */
+  text-align: left; /* Puedes cambiar a center si quieres el texto centrado */
+}
 
+.texto-cabecera h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
 
+.subtitulo {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
 
-    .imagen-cuadrada img {
-        width: 300%;
-        height:300%;
-        object-fit: contain;
-        border-radius: 0; /* Esquinas rectas */
-    }
+/* ===== RESPONSIVO PARA CELULAR ===== */
+@media (max-width: 600px) {
+  .contenedor-cabecera {
+    gap: 10px; /* Menos espacio en celular */
+  }
 
-    .texto-cabecera h1 {
-        font-size: 1.8rem;
-        margin-bottom: 0.3rem;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-    }
+  .imagen-cuadrada {
+    width: 70px; /* Imagen más pequeña */
+    height: 70px;
+  }
 
-    .subtitulo {
-        font-size: 1.1rem;
-        opacity: 0.95;
-        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-    }
+  .texto-cabecera h1 {
+    font-size: 1.1rem; /* Letra más chica */
+  }
+
+  .subtitulo {
+    font-size: 0.9rem;
+  }
+}
+
 
     /* ======================================================
        MENÚ DE NAVEGACIÓN
