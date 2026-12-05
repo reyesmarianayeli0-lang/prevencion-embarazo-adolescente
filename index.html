@@ -12,6 +12,7 @@
 
 <head>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ==========================================================
         SECCIÓN DE CONFIGURACIÓN Y ESTILOS
@@ -72,6 +73,57 @@
         box-sizing: border-box;
         font-family: 'Segoe UI', Roboto, sans-serif;
     }
+    
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* El menú se ajuste solo */
+  .menu-principal ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    gap: 5px;
+  }
+
+  .menu-principal a {
+    display: block;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  /* Que las imágenes NUNCA sean más anchas que la pantalla */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Que el contenido tenga márgenes que se ajusten */
+  main, .contenido, section {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  /* Para pantallas pequeñas (celulares) */
+  @media (max-width: 600px) {
+    .menu-principal a {
+      font-size: 15px;
+      padding: 10px 12px;
+    }
+
+    h2 {
+      font-size: 22px !important;
+    }
+  }
+
+
 
     /* ======================================================
        ENCABEZADO: Imagen del plantel + Logo cuadrada + Título
